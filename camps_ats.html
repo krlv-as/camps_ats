@@ -1,0 +1,619 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#2563EB;--blue-hover:#1D4ED8;--blue-light:#EFF6FF;--blue-border:#BFDBFE;
+  --green-bg:#F0FDF4;--green-text:#15803D;--green-border:#86EFAC;
+  --amber-bg:#FFFBEB;--amber-text:#B45309;--amber-border:#FCD34D;
+  --red-bg:#FEF2F2;--red-text:#DC2626;--red-border:#FECACA;
+  --purple-bg:#F5F3FF;--purple-text:#7C3AED;--purple-border:#DDD6FE;
+  --bd:#E5E7EB;--bd2:#F3F4F6;--bg:#F9FAFB;
+  --t1:#111827;--t2:#374151;--t3:#6B7280;--t4:#9CA3AF;
+}
+body{font-family:'Inter',sans-serif;font-size:13px;color:var(--t1);background:#fff}
+.wrap{display:flex;height:760px;border-radius:12px;border:1px solid var(--bd);overflow:hidden;position:relative;background:#fff}
+
+/* SIDEBAR */
+.sb{width:224px;min-width:224px;border-right:1px solid var(--bd);display:flex;flex-direction:column;background:#fff;flex-shrink:0}
+.sb-logo{padding:13px 16px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:8px}
+.logo-ring{width:28px;height:28px;border-radius:6px;border:2px solid var(--blue);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-ring i{font-size:14px;color:var(--blue)}
+.logo-name{font-size:13px;font-weight:500;color:var(--t1)}
+.sb-collapse{margin-left:auto;color:var(--t4);cursor:pointer;font-size:16px}
+.sb-search{padding:8px 12px;border-bottom:1px solid var(--bd)}
+.sb-sw{position:relative}
+.sb-sw i.si{position:absolute;left:8px;top:50%;transform:translateY(-50%);color:var(--t4);font-size:13px;pointer-events:none}
+.sb-sw i.sr{position:absolute;right:8px;top:50%;transform:translateY(-50%);color:var(--t4);font-size:13px}
+.sb-sw input{width:100%;padding:6px 28px;font-size:12px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--t1);outline:none;font-family:inherit}
+.sb-sw input:focus{border-color:var(--blue);background:#fff}
+.nav{flex:1;overflow-y:auto;padding:6px 0}
+.ni{display:flex;align-items:center;gap:8px;padding:6px 16px;font-size:12.5px;color:var(--t3);cursor:pointer;line-height:1.4}
+.ni:hover{background:var(--bg);color:var(--t1)}
+.ni.active{color:var(--blue);font-weight:500}
+.ni i{font-size:16px;flex-shrink:0}
+.ni-cnt{margin-left:auto;font-size:10px;font-weight:500;padding:2px 7px;border-radius:20px}
+.ni-cnt-blue{background:var(--blue);color:#fff}
+.ni-cnt-gray{background:var(--bd2);color:var(--t3)}
+.ni-sub{padding-left:40px;font-size:12px}
+.sb-bot{margin-top:auto}
+.sb-foot{padding:10px 16px;border-top:1px solid var(--bd);display:flex;align-items:center;gap:8px}
+.ava{width:28px;height:28px;border-radius:50%;background:var(--bd2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:var(--t3);flex-shrink:0}
+.foot-name{font-size:12px;font-weight:500;color:var(--t1)}
+.foot-email{font-size:10px;color:var(--t4)}
+.foot-chev{margin-left:auto;color:var(--t4);font-size:14px}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.topbar{height:44px;padding:0 20px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.bc{font-size:12px;color:var(--t4);display:flex;align-items:center;gap:5px}
+.bc i{font-size:11px;color:var(--bd)}
+.bc b{color:var(--t2);font-weight:500}
+.tb-right{display:flex;align-items:center;gap:6px}
+.icon-btn{width:30px;height:30px;display:flex;align-items:center;justify-content:center;border-radius:8px;color:var(--t3);cursor:pointer;font-size:16px;transition:.15s}
+.icon-btn:hover{background:var(--bg);color:var(--t1)}
+.btn-add{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;font-size:12.5px;font-weight:500;background:var(--blue);color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:inherit}
+.btn-add:hover{background:var(--blue-hover)}
+.scroll{flex:1;overflow-y:auto;padding:0}
+.inner{padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+
+/* METRICS TOGGLE */
+.metrics-toggle{display:flex;align-items:center;justify-content:flex-end;gap:4px;font-size:12px;color:var(--t3);cursor:pointer}
+.metrics-toggle:hover{color:var(--t2)}
+
+/* METRICS */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mc{border:1px solid var(--bd);border-radius:8px;padding:12px 14px;background:#fff}
+.mc-lbl{font-size:11px;color:var(--t4);margin-bottom:5px}
+.mc-val{font-size:22px;font-weight:600;color:var(--t1);line-height:1;margin-bottom:6px}
+.delta{display:inline-flex;align-items:center;font-size:10.5px;font-weight:500;padding:2px 8px;border-radius:20px}
+.d-green{background:#DCFCE7;color:#15803D}
+.d-blue{background:#DBEAFE;color:#1D4ED8}
+.d-amber{background:#FEF3C7;color:#92400E}
+
+/* PAGE TITLE */
+.page-head{display:flex;align-items:center;gap:8px}
+.page-title{font-size:20px;font-weight:600;color:var(--t1)}
+.info-tip{color:var(--t4);font-size:16px;cursor:pointer}
+
+/* INFO BANNER */
+.banner{display:flex;align-items:flex-start;gap:8px;padding:9px 12px;background:var(--blue-light);border-radius:8px;font-size:12px;color:var(--blue);line-height:1.5}
+.banner i{font-size:14px;flex-shrink:0;margin-top:1px}
+
+/* TOOLBAR */
+.toolbar{display:flex;align-items:center;gap:8px;min-height:32px}
+.sel-info{font-size:12.5px;font-weight:500;color:var(--t1)}
+.btn-issue{display:inline-flex;align-items:center;gap:5px;padding:6px 14px;font-size:12.5px;font-weight:500;background:var(--blue);color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:inherit}
+.btn-issue:hover{background:var(--blue-hover)}
+.btn-x{width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--bd);border-radius:7px;color:var(--t3);cursor:pointer;font-size:13px}
+.btn-x:hover{background:var(--bg)}
+.search-r{margin-left:auto;position:relative}
+.search-r input{padding:6px 28px 6px 10px;font-size:12px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--t1);width:196px;outline:none;font-family:inherit}
+.search-r input:focus{border-color:var(--blue)}
+.search-r i{position:absolute;right:8px;top:50%;transform:translateY(-50%);color:var(--t4);font-size:13px}
+
+/* FILTERS */
+.filters{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.fsel{font-size:12px;padding:6px 24px 6px 10px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--t2);cursor:pointer;outline:none;appearance:none;font-family:inherit;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center}
+.fsel:focus{border-color:var(--blue)}
+.reset-btn{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--t4);cursor:pointer;margin-left:auto;white-space:nowrap;font-family:inherit;background:none;border:none}
+.reset-btn:hover{color:var(--t2)}
+
+/* TABLE */
+.tbl-wrap{border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
+.tbl thead{background:var(--bg)}
+.tbl th{padding:8px 10px;text-align:left;font-size:11px;font-weight:500;color:var(--t3);border-bottom:1px solid var(--bd);white-space:nowrap;user-select:none}
+.tbl th.sort{cursor:pointer}
+.tbl th.sort:hover{color:var(--t1)}
+.tbl td{padding:8px 10px;border-bottom:1px solid var(--bd2);color:var(--t2);vertical-align:middle}
+.tbl tbody tr:last-child td{border-bottom:none}
+.tbl tbody tr.can-click:hover td{background:var(--bg);cursor:pointer}
+.tbl tbody tr.sel td{background:#EFF6FF}
+.tbl tbody tr.disabled{opacity:.4;pointer-events:none}
+.tbl tbody tr.disabled td{cursor:default}
+.col-drag{width:22px}.col-chk{width:30px}.col-n{width:54px}.col-name{width:148px}.col-age{width:54px}.col-cat{width:86px}.col-date{width:76px}.col-camp{width:86px}.col-shift{width:68px}.col-status{width:104px}
+.drag-h{color:#D1D5DB;font-size:13px;cursor:grab}
+.name-link{color:var(--blue);font-weight:500;cursor:pointer;display:block;font-size:12.5px}
+.name-link:hover{text-decoration:underline}
+.name-uid{font-size:10.5px;color:var(--t4);margin-top:1px}
+/* PILLS */
+.pill{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500;white-space:nowrap}
+.pill-benefit{background:var(--purple-bg);color:var(--purple-text);border:1px solid var(--purple-border)}
+.pill-general{background:var(--bg);color:var(--t3);border:1px solid var(--bd)}
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:11.5px;font-weight:500;white-space:nowrap}
+.b-wait{background:var(--amber-bg);color:var(--amber-text);border:1px solid var(--amber-border)}
+.b-issued{background:var(--green-bg);color:var(--green-text);border:1px solid var(--green-border)}
+.b-nodoc{background:var(--red-bg);color:var(--red-text);border:1px solid var(--red-border)}
+.bdot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
+.dot-a{background:#F59E0B}.dot-g{background:#22C55E}.dot-r{background:#EF4444}
+
+/* BOTTOMBAR */
+.bottombar{padding:9px 20px;border-top:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;flex-shrink:0;background:#fff}
+.pp{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t3)}
+.pp select{font-size:12px;padding:4px 22px 4px 8px;border:1px solid var(--bd);border-radius:6px;background:#fff;color:var(--t2);cursor:pointer;outline:none;appearance:none;font-family:inherit;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2.5'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 6px center}
+.pg-info{font-size:12px;color:var(--t3)}
+.pg-nav{display:flex;align-items:center;gap:3px}
+.pgb{width:28px;height:28px;display:flex;align-items:center;justify-content:center;border:1px solid var(--bd);border-radius:6px;font-size:12px;cursor:pointer;color:var(--t3);background:#fff;font-family:inherit}
+.pgb:hover{background:var(--bg)}
+.pgb.act{background:var(--blue);color:#fff;border-color:var(--blue)}
+.pg-sep{font-size:12px;color:var(--t4);padding:0 2px}
+
+/* SIDE PANEL */
+.panel{width:320px;min-width:320px;border-left:1px solid var(--bd);display:flex;flex-direction:column;background:#fff;flex-shrink:0}
+.p-head{padding:14px 16px;border-bottom:1px solid var(--bd);display:flex;align-items:flex-start;gap:12px}
+.p-ava{width:40px;height:40px;border-radius:8px;background:var(--blue-light);border:1px solid var(--blue-border);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;color:var(--blue);flex-shrink:0}
+.p-head-info{flex:1;min-width:0}
+.p-name{font-size:14px;font-weight:600;color:var(--blue);margin-bottom:2px}
+.p-uid{font-size:11px;color:var(--t4)}
+.p-close{width:26px;height:26px;display:flex;align-items:center;justify-content:center;border-radius:6px;color:var(--t4);cursor:pointer;font-size:14px;flex-shrink:0}
+.p-close:hover{background:var(--bg);color:var(--t1)}
+.p-body{flex:1;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:14px}
+.p-sec-title{font-size:10px;font-weight:600;color:var(--t4);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}
+.p-row{display:flex;justify-content:space-between;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--bd2);font-size:12.5px}
+.p-row:last-child{border-bottom:none}
+.p-key{color:var(--t3)}
+.p-val{color:var(--t1);font-weight:500;text-align:right}
+.p-val-blue{color:var(--blue)}
+.p-val-red{color:var(--red-text)}
+.doc-item{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border:1px solid var(--bd);border-radius:7px;margin-bottom:5px;font-size:12px}
+.doc-item:last-child{margin-bottom:0}
+.doc-name{color:var(--t2);display:flex;align-items:center;gap:7px}
+.doc-name i{font-size:14px;color:var(--t4)}
+.doc-ok{color:var(--green-text)}
+.doc-miss{color:var(--red-text)}
+.prio-card{border:1px solid var(--bd);border-radius:8px;padding:10px 12px;margin-bottom:6px}
+.prio-card:last-child{margin-bottom:0}
+.prio-card.ok{border-color:var(--green-border);background:var(--green-bg)}
+.prio-card.no{border-color:#FECACA;background:#FEF2F2}
+.prio-card-head{display:flex;align-items:center;justify-content:space-between}
+.prio-name{font-size:12.5px;font-weight:500;color:var(--t1)}
+.prio-shift{font-size:11px;color:var(--t3);margin-top:2px}
+.prio-places-ok{font-size:10.5px;padding:2px 8px;border-radius:20px;background:#DCFCE7;color:#15803D;font-weight:500;white-space:nowrap}
+.prio-places-no{font-size:10.5px;padding:2px 8px;border-radius:20px;background:#FEE2E2;color:#DC2626;font-weight:500;white-space:nowrap}
+.prio-issued{font-size:10.5px;padding:2px 8px;border-radius:20px;background:#DCFCE7;color:#15803D;font-weight:500;white-space:nowrap}
+.p-foot{padding:12px 16px;border-top:1px solid var(--bd);display:flex;flex-direction:column;gap:6px}
+.p-btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;font-size:12.5px;font-weight:500;border-radius:8px;cursor:pointer;border:1px solid var(--bd);background:#fff;color:var(--t2);font-family:inherit}
+.p-btn:hover{background:var(--bg)}
+.p-btn-primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.p-btn-primary:hover{background:var(--blue-hover)}
+.p-btn-link{background:none;border:none;color:var(--blue);font-size:12.5px;font-weight:500;text-align:center;cursor:pointer;padding:4px;font-family:inherit}
+.p-btn-link:hover{text-decoration:underline}
+
+/* MODAL */
+.overlay{position:absolute;inset:0;background:rgba(17,24,39,.4);display:flex;align-items:center;justify-content:center;z-index:50;border-radius:12px}
+.modal{background:#fff;border-radius:12px;border:1px solid var(--bd);width:400px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.15)}
+.m-head{padding:18px 20px 14px;border-bottom:1px solid var(--bd)}
+.m-title{font-size:15px;font-weight:600;color:var(--t1);margin-bottom:3px}
+.m-sub{font-size:12px;color:var(--t3)}
+.m-body{padding:16px 20px;display:flex;flex-direction:column;gap:8px}
+.m-stat{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--bg);border:1px solid var(--bd);border-radius:8px}
+.m-stat-lbl{font-size:12.5px;color:var(--t3)}
+.m-stat-val{font-size:15px;font-weight:600;color:var(--t1)}
+.m-ok{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--green-bg);border:1px solid var(--green-border);border-radius:8px;font-size:12px;color:var(--green-text)}
+.m-warn{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--amber-bg);border:1px solid var(--amber-border);border-radius:8px;font-size:12px;color:var(--amber-text)}
+.m-err{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--red-bg);border:1px solid var(--red-border);border-radius:8px;font-size:12px;color:var(--red-text)}
+.m-foot{padding:14px 20px;border-top:1px solid var(--bd);display:flex;gap:8px;justify-content:flex-end}
+.m-cancel{padding:7px 16px;font-size:12.5px;font-weight:500;background:#fff;color:var(--t2);border:1px solid var(--bd);border-radius:8px;cursor:pointer;font-family:inherit}
+.m-cancel:hover{background:var(--bg)}
+.m-confirm{padding:7px 16px;font-size:12.5px;font-weight:500;background:var(--blue);color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:5px}
+.m-confirm:hover{background:var(--blue-hover)}
+.m-confirm:disabled{background:#93C5FD;cursor:not-allowed}
+
+/* TOAST */
+.toast{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:var(--t1);color:#fff;font-size:12.5px;padding:9px 18px;border-radius:8px;display:none;z-index:200;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+</style>
+
+<div class="wrap" id="wrap">
+  <!-- SIDEBAR -->
+  <div class="sb">
+    <div class="sb-logo">
+      <div class="logo-ring"><i class="ti ti-refresh"></i></div>
+      <span class="logo-name">Name</span>
+      <i class="ti ti-layout-sidebar-left-collapse sb-collapse"></i>
+    </div>
+    <div class="sb-search">
+      <div class="sb-sw">
+        <i class="ti ti-search si"></i>
+        <input type="text" placeholder="Поиск...">
+        <i class="ti ti-user-search sr"></i>
+      </div>
+    </div>
+    <nav class="nav">
+      <div class="ni"><i class="ti ti-chart-bar"></i>Дашборд</div>
+      <div class="ni"><i class="ti ti-building-community"></i>Лагеря<span class="ni-cnt ni-cnt-gray">14</span></div>
+      <div class="ni active"><i class="ti ti-ticket" style="color:var(--blue)"></i>Выдача путёвок<i class="ti ti-chevron-down" style="margin-left:auto;font-size:12px;color:var(--t4)"></i></div>
+      <div class="ni ni-sub active"><i class="ti ti-list-numbers" style="color:var(--blue)"></i>Очередь заявок<span class="ni-cnt ni-cnt-blue">8567</span></div>
+      <div class="ni ni-sub"><i class="ti ti-circle-dotted"></i>Name</div>
+      <div class="ni ni-sub"><i class="ti ti-circle-dotted"></i>Name</div>
+      <div class="ni"><i class="ti ti-building-community"></i>Лагеря</div>
+      <div class="ni"><i class="ti ti-book-2"></i>Отчёты</div>
+    </nav>
+    <div class="sb-bot">
+      <div class="ni" style="padding:6px 16px"><i class="ti ti-settings"></i>Настройки</div>
+      <div class="ni" style="padding:6px 16px"><i class="ti ti-help-circle"></i>Помощь</div>
+      <div class="sb-foot">
+        <div class="ava">ОП</div>
+        <div><div class="foot-name">Оператор</div><div class="foot-email">op@example.com</div></div>
+        <i class="ti ti-chevron-up-down foot-chev"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div class="bc">
+        <span>Выдача путёвок</span>
+        <i class="ti ti-chevron-right"></i>
+        <b>Очередь заявок</b>
+      </div>
+      <div class="tb-right">
+        <div class="icon-btn"><i class="ti ti-settings"></i></div>
+        <div class="icon-btn"><i class="ti ti-download"></i></div>
+        <div class="icon-btn"><i class="ti ti-bell"></i></div>
+        <button class="btn-add"><i class="ti ti-plus" style="font-size:13px"></i>Добавить заявку</button>
+      </div>
+    </div>
+
+    <div class="scroll">
+      <div class="inner">
+        <div class="metrics-toggle" onclick="toggleMetrics()">
+          <span id="mLabel">Свернуть метрики</span>
+          <i class="ti ti-chevron-up" id="mIcon"></i>
+        </div>
+
+        <div id="mBlock">
+          <div class="metrics">
+            <div class="mc"><div class="mc-lbl">Всего в очереди</div><div class="mc-val">8 325</div><span class="delta d-green">+64 за неделю</span></div>
+            <div class="mc"><div class="mc-lbl">Льготников</div><div class="mc-val">2 723</div><span class="delta d-green">+327 за месяц</span></div>
+            <div class="mc"><div class="mc-lbl">Путёвок выдано</div><div class="mc-val">1 265</div><span class="delta d-blue">из них 721 льготник</span></div>
+            <div class="mc"><div class="mc-lbl">Ожидают выдачи</div><div class="mc-val">7 098</div><span class="delta d-amber">+12% за неделю</span></div>
+          </div>
+        </div>
+
+        <div class="page-head">
+          <span class="page-title">Выдача путёвок</span>
+          <i class="ti ti-info-circle info-tip" title="Информация о системе"></i>
+        </div>
+
+        <div class="banner">
+          <i class="ti ti-info-circle"></i>
+          <span>Очередь сформирована по дате подачи заявления. При одинаковой дате льготники имеют приоритет.</span>
+        </div>
+
+        <div class="toolbar">
+          <span class="sel-info" id="selInfo" style="display:none"><span id="selCount">0</span> выбрано</span>
+          <button class="btn-issue" id="btnIssue" style="display:none" onclick="openModal()"><i class="ti ti-ticket" style="font-size:13px"></i>Выдать путёвки</button>
+          <button class="btn-x" id="btnX" style="display:none" onclick="clearSel()"><i class="ti ti-x"></i></button>
+          <div class="search-r">
+            <input type="text" placeholder="Фамилия или ID ребёнка..." oninput="doSearch(this.value)">
+            <i class="ti ti-user-search"></i>
+          </div>
+        </div>
+
+        <div class="filters">
+          <select class="fsel" onchange="setFilter('cat',this.value)"><option value="">Все категории</option><option value="benefit">Льготная</option><option value="general">Общая</option></select>
+          <select class="fsel" onchange="setFilter('camp',this.value)"><option value="">Все лагеря</option><option value="Ромашка">Ромашка</option><option value="Колокольчик">Колокольчик</option><option value="Берёзка">Берёзка</option></select>
+          <select class="fsel" onchange="setFilter('shift',this.value)"><option value="">Все смены</option><option value="1 смена">1 смена</option><option value="2 смена">2 смена</option></select>
+          <select class="fsel" onchange="setFilter('status',this.value)"><option value="">Все статусы</option><option value="wait">Ожидает</option><option value="issued">Выдана</option><option value="nodoc">Нет документов</option></select>
+          <button class="reset-btn" onclick="resetFilters()"><i class="ti ti-arrow-back-up" style="font-size:13px"></i>Сбросить фильтры</button>
+        </div>
+
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th class="col-drag"></th>
+                <th class="col-chk"><input type="checkbox" id="chkAll" onchange="toggleAll(this)"></th>
+                <th class="col-n sort">№оч <i class="ti ti-arrows-sort" style="font-size:10px;vertical-align:-1px"></i></th>
+                <th class="col-name sort">Имя (ID) <i class="ti ti-arrows-sort" style="font-size:10px;vertical-align:-1px"></i></th>
+                <th class="col-age">Возраст</th>
+                <th class="col-cat">Категория</th>
+                <th class="col-date sort">Дата заявки <i class="ti ti-arrows-sort" style="font-size:10px;vertical-align:-1px"></i></th>
+                <th class="col-camp">Лагерь</th>
+                <th class="col-shift">Смена</th>
+                <th class="col-status">Статус</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottombar">
+      <div class="pp">Строк на странице <select><option>20</option><option>40</option><option>60</option><option>120</option></select></div>
+      <div class="pg-info">Страница 1 из 250</div>
+      <div class="pg-nav">
+        <div class="pgb"><i class="ti ti-chevrons-left" style="font-size:11px"></i></div>
+        <div class="pgb"><i class="ti ti-chevron-left" style="font-size:11px"></i></div>
+        <div class="pgb act">1</div><div class="pgb">2</div><div class="pgb">3</div>
+        <div class="pg-sep">...</div>
+        <div class="pgb"><i class="ti ti-chevron-right" style="font-size:11px"></i></div>
+        <div class="pgb"><i class="ti ti-chevrons-right" style="font-size:11px"></i></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIDE PANEL -->
+  <div class="panel" id="panel" style="display:none">
+    <div class="p-head">
+      <div class="p-ava" id="pAva"></div>
+      <div class="p-head-info">
+        <div class="p-name" id="pName"></div>
+        <div class="p-uid" id="pUid"></div>
+      </div>
+      <div class="p-close" onclick="closePanel()"><i class="ti ti-x"></i></div>
+    </div>
+    <div class="p-body" id="pBody"></div>
+    <div class="p-foot" id="pFoot"></div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="overlay" id="overlay" style="display:none">
+    <div class="modal">
+      <div class="m-head">
+        <div class="m-title">Выдача путёвок</div>
+        <div class="m-sub">Подтвердите выдачу путёвок выбранным детям</div>
+      </div>
+      <div class="m-body">
+        <div class="m-stat"><span class="m-stat-lbl">Выбрано детей</span><span class="m-stat-val" id="mKids"></span></div>
+        <div class="m-stat"><span class="m-stat-lbl">Доступно путёвок</span><span class="m-stat-val" id="mFree"></span></div>
+        <div class="m-stat"><span class="m-stat-lbl">Будет выдано</span><span class="m-stat-val" id="mWill"></span></div>
+        <div id="mNote"></div>
+      </div>
+      <div class="m-foot">
+        <button class="m-cancel" onclick="closeModal()">Отмена</button>
+        <button class="m-confirm" id="mConfirm" onclick="confirmIssue()"><i class="ti ti-ticket" style="font-size:13px"></i>Выдать путёвки</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+const FREE = 145;
+let free = FREE;
+let issued = new Set(['r2']);
+let checked = new Set();
+let activeId = null;
+let filters = {cat:'',camp:'',shift:'',status:''};
+let sq = '';
+let mVis = true;
+
+const DATA = [
+  {id:'r1',n:'00021',name:'Фамилия Имя',uid:'#00064',age:'12 лет',dob:'17.03.2012 (12 лет)',cat:'general',date:'03.03.26',camp:'Ромашка',shift:'2 смена',status:'wait',
+   parent:'Фамилия Имя Отчество',phone:'+7 999 999-99-99',email:'example@google.com',
+   docs:[{n:'Свидетельство о рождении',ok:true},{n:'Полис ОМС',ok:true},{n:'Медицинская справка',ok:true},{n:'Фотография',ok:true}],
+   prios:[{n:1,camp:'Ромашка',shift:'2 смена',places:12,ok:true},{n:2,camp:'Колокольчик',shift:'1 смена',places:0,ok:false}]},
+  {id:'r2',n:'00021',name:'Фамилия Имя',uid:'#00064',age:'12 лет',dob:'05.11.2012 (12 лет)',cat:'general',date:'03.03.26',camp:'Ромашка',shift:'2 смена',status:'issued',
+   parent:'Фамилия Имя Отчество',phone:'+7 999 999-99-99',email:'example@google.com',
+   docs:[{n:'Свидетельство о рождении',ok:true},{n:'Полис ОМС',ok:true},{n:'Медицинская справка',ok:true},{n:'Фотография',ok:true}],
+   prios:[{n:1,camp:'Ромашка',shift:'2 смена',places:12,ok:true,iss:true}]},
+  {id:'r3',n:'00022',name:'Фамилия Имя',uid:'#00064',age:'12 лет',dob:'22.07.2012 (12 лет)',cat:'benefit',date:'03.03.26',camp:'Ромашка',shift:'2 смена',status:'wait',
+   parent:'Фамилия Имя Отчество',phone:'+7 999 999-99-99',email:'example@google.com',
+   docs:[{n:'Свидетельство о рождении',ok:true},{n:'Полис ОМС',ok:true},{n:'Медицинская справка',ok:false},{n:'Справка о льготе',ok:true}],
+   prios:[{n:1,camp:'Ромашка',shift:'2 смена',places:12,ok:true},{n:2,camp:'Колокольчик',shift:'1 смена',places:0,ok:false}]},
+  {id:'r4',n:'00022',name:'Фамилия Имя',uid:'#00064',age:'12 лет',dob:'14.04.2012 (12 лет)',cat:'benefit',date:'04.03.26',camp:'Колокольчик',shift:'1 смена',status:'wait',
+   parent:'Фамилия Имя Отчество',phone:'+7 999 999-99-99',email:'example@google.com',
+   docs:[{n:'Свидетельство о рождении',ok:true},{n:'Полис ОМС',ok:true},{n:'Медицинская справка',ok:true},{n:'Справка о льготе',ok:true}],
+   prios:[{n:1,camp:'Колокольчик',shift:'1 смена',places:0,ok:false},{n:2,camp:'Ромашка',shift:'1 смена',places:12,ok:true}]},
+  {id:'r5',n:'00022',name:'Фамилия Имя',uid:'#00064',age:'12 лет',dob:'30.08.2012 (12 лет)',cat:'benefit',date:'04.03.26',camp:'Колокольчик',shift:'1 смена',status:'wait',
+   parent:'Фамилия Имя Отчество',phone:'+7 999 999-99-99',email:'example@google.com',
+   docs:[{n:'Свидетельство о рождении',ok:true},{n:'Полис ОМС',ok:true},{n:'Медицинская справка',ok:true},{n:'Справка о льготе',ok:true}],
+   prios:[{n:1,camp:'Колокольчик',shift:'1 смена',places:0,ok:false},{n:2,camp:'Ромашка',shift:'2 смена',places:12,ok:true}]},
+  {id:'r6',n:'00022',name:'Фамилия Имя',uid:'#00064',age:'12 лет',dob:'09.05.2012 (12 лет)',cat:'benefit',date:'04.03.26',camp:'Колокольчик',shift:'1 смена',status:'wait',
+   parent:'Фамилия Имя Отчество',phone:'+7 999 999-99-99',email:'example@google.com',
+   docs:[{n:'Свидетельство о рождении',ok:true},{n:'Полис ОМС',ok:true},{n:'Медицинская справка',ok:true},{n:'Справка о льготе',ok:true}],
+   prios:[{n:1,camp:'Колокольчик',shift:'1 смена',places:0,ok:false},{n:2,camp:'Берёзка',shift:'2 смена',places:5,ok:true}]},
+  {id:'r7',n:'00033',name:'Коваленко Екатерина',uid:'#00064',age:'12 лет',dob:'17.02.2012 (12 лет)',cat:'benefit',date:'04.03.26',camp:'Ромашка',shift:'2 смена',status:'nodoc',
+   parent:'Фамилия Имя Отчество',phone:'+7 999 999-99-99',email:'example@google.com',
+   docs:[{n:'Свидетельство о рождении',ok:true},{n:'Полис ОМС',ok:false},{n:'Медицинская справка',ok:false},{n:'Справка о льготе',ok:true}],
+   prios:[]},
+  {id:'r8',n:'00021',name:'Фамилия Имя',uid:'#00064',age:'12 лет',dob:'11.01.2012 (12 лет)',cat:'general',date:'03.03.26',camp:'Ромашка',shift:'2 смена',status:'wait',
+   parent:'Фамилия Имя Отчество',phone:'+7 999 999-99-99',email:'example@google.com',
+   docs:[{n:'Свидетельство о рождении',ok:true},{n:'Полис ОМС',ok:true},{n:'Медицинская справка',ok:true},{n:'Фотография',ok:true}],
+   prios:[{n:1,camp:'Ромашка',shift:'2 смена',places:12,ok:true}]},
+  {id:'r9',n:'00021',name:'Фамилия Имя',uid:'#00064',age:'12 лет',dob:'25.06.2012 (12 лет)',cat:'general',date:'03.03.26',camp:'Ромашка',shift:'2 смена',status:'wait',
+   parent:'Фамилия Имя Отчество',phone:'+7 999 999-99-99',email:'example@google.com',
+   docs:[{n:'Свидетельство о рождении',ok:true},{n:'Полис ОМС',ok:true},{n:'Медицинская справка',ok:true},{n:'Фотография',ok:true}],
+   prios:[{n:1,camp:'Ромашка',shift:'2 смена',places:12,ok:true}]},
+  {id:'r10',n:'00021',name:'Фамилия Имя',uid:'#00064',age:'12 лет',dob:'03.09.2012 (12 лет)',cat:'general',date:'04.03.26',camp:'Ромашка',shift:'2 смена',status:'wait',
+   parent:'Фамилия Имя Отчество',phone:'+7 999 999-99-99',email:'example@google.com',
+   docs:[{n:'Свидетельство о рождении',ok:true},{n:'Полис ОМС',ok:true},{n:'Медицинская справка',ok:true},{n:'Фотография',ok:true}],
+   prios:[{n:1,camp:'Ромашка',shift:'2 смена',places:12,ok:true}]},
+  {id:'r11',n:'00021',name:'Фамилия Имя',uid:'#00064',age:'12 лет',dob:'18.11.2012 (12 лет)',cat:'general',date:'04.03.26',camp:'Ромашка',shift:'2 смена',status:'wait',
+   parent:'Фамилия Имя Отчество',phone:'+7 999 999-99-99',email:'example@google.com',
+   docs:[{n:'Свидетельство о рождении',ok:true},{n:'Полис ОМС',ok:true},{n:'Медицинская справка',ok:true},{n:'Фотография',ok:true}],
+   prios:[{n:1,camp:'Ромашка',shift:'2 смена',places:12,ok:true}]},
+  {id:'r12',n:'00021',name:'Фамилия Имя',uid:'#00064',age:'12 лет',dob:'29.12.2012 (12 лет)',cat:'benefit',date:'03.03.26',camp:'Ромашка',shift:'2 смена',status:'wait',
+   parent:'Фамилия Имя Отчество',phone:'+7 999 999-99-99',email:'example@google.com',
+   docs:[{n:'Свидетельство о рождении',ok:true},{n:'Полис ОМС',ok:true},{n:'Медицинская справка',ok:true},{n:'Справка о льготе',ok:true}],
+   prios:[{n:1,camp:'Ромашка',shift:'2 смена',places:12,ok:true}]},
+  {id:'r13',n:'00021',name:'Фамилия Имя',uid:'#00064',age:'12 лет',dob:'07.07.2012 (12 лет)',cat:'benefit',date:'03.03.26',camp:'Ромашка',shift:'2 смена',status:'wait',
+   parent:'Фамилия Имя Отчество',phone:'+7 999 999-99-99',email:'example@google.com',
+   docs:[{n:'Свидетельство о рождении',ok:true},{n:'Полис ОМС',ok:true},{n:'Медицинская справка',ok:true},{n:'Справка о льготе',ok:true}],
+   prios:[{n:1,camp:'Ромашка',shift:'2 смена',places:12,ok:true}]},
+];
+
+function effStatus(r){return issued.has(r.id)?'issued':r.status}
+function isDisabled(r){return effStatus(r)==='issued'||r.status==='nodoc'}
+function initials(name){return name.split(' ').slice(0,2).map(w=>w[0]).join('')}
+
+function statusBadge(r){
+  const s=effStatus(r);
+  if(s==='issued') return `<span class="badge b-issued"><span class="bdot dot-g"></span>Выдана</span>`;
+  if(s==='wait') return `<span class="badge b-wait"><span class="bdot dot-a"></span>Ожидает</span>`;
+  if(s==='nodoc') return `<span class="badge b-nodoc"><span class="bdot dot-r"></span>Нет документов</span>`;
+  return '';
+}
+
+function visible(){
+  return DATA.filter(r=>{
+    if(filters.cat&&r.cat!==filters.cat) return false;
+    if(filters.camp&&r.camp!==filters.camp) return false;
+    if(filters.shift&&r.shift!==filters.shift) return false;
+    if(filters.status&&effStatus(r)!==filters.status) return false;
+    if(sq&&!r.name.toLowerCase().includes(sq.toLowerCase())&&!r.uid.includes(sq)) return false;
+    return true;
+  });
+}
+
+function render(){
+  const rows=visible();
+  document.getElementById('tbody').innerHTML=rows.map(r=>{
+    const dis=isDisabled(r);
+    const chk=checked.has(r.id);
+    const act=activeId===r.id;
+    return `<tr class="${dis?'disabled':'can-click'} ${chk?'sel':''}" style="${act&&!chk?'background:#EFF6FF':''}" ${dis?'':'onclick="rowClick(event,\''+r.id+'\')"'}>
+      <td class="col-drag"><i class="ti ti-grip-vertical drag-h"></i></td>
+      <td class="col-chk"><input type="checkbox" ${dis?'disabled':'onchange="rowChk(this,\''+r.id+'\')"'} ${chk?'checked':''} onclick="event.stopPropagation()"></td>
+      <td class="col-n" style="color:var(--t2)">${r.n}</td>
+      <td class="col-name">
+        <span class="name-link" onclick="event.stopPropagation();openPanel('${r.id}')">${r.name}</span>
+        <div class="name-uid">ID ${r.uid}</div>
+      </td>
+      <td class="col-age" style="color:var(--t3)">${r.age}</td>
+      <td class="col-cat">${r.cat==='benefit'?'<span class="pill pill-benefit">Льготная</span>':'<span class="pill pill-general">Общая</span>'}</td>
+      <td class="col-date">${r.date}</td>
+      <td class="col-camp">${r.camp}</td>
+      <td class="col-shift">${r.shift}</td>
+      <td class="col-status">${statusBadge(r)}</td>
+    </tr>`;
+  }).join('');
+  updateBulk();
+}
+
+function rowClick(e,id){if(e.target.type==='checkbox') return; openPanel(id);}
+function rowChk(cb,id){if(cb.checked) checked.add(id); else checked.delete(id); render();}
+function toggleAll(m){
+  visible().filter(r=>!isDisabled(r)).forEach(r=>m.checked?checked.add(r.id):checked.delete(r.id));
+  render();
+}
+function clearSel(){checked.clear();document.getElementById('chkAll').checked=false;render();}
+function updateBulk(){
+  const n=checked.size;
+  ['selInfo','btnIssue','btnX'].forEach(id=>document.getElementById(id).style.display=n>0?'':'none');
+  document.getElementById('selCount').textContent=n;
+}
+
+function openPanel(id){
+  activeId=id;
+  const r=DATA.find(x=>x.id===id);
+  document.getElementById('panel').style.display='flex';
+  document.getElementById('pAva').textContent=initials(r.name);
+  document.getElementById('pName').textContent=r.name;
+  document.getElementById('pUid').textContent='ID '+r.uid;
+  const iss=issued.has(r.id);
+  const missDocs=r.docs.filter(d=>!d.ok).length;
+
+  let html=`<div>
+    <div class="p-sec-title">Данные ребёнка</div>
+    <div class="p-row"><span class="p-key">Категория</span><span class="p-val">${r.cat==='benefit'?'Льготная':'Общая'}</span></div>
+    <div class="p-row"><span class="p-key">Дата рождения</span><span class="p-val">${r.dob}</span></div>
+    <div class="p-row"><span class="p-key">Дата заявки</span><span class="p-val">${r.date}</span></div>
+    <div class="p-row"><span class="p-key">Номер в очереди</span><span class="p-val">${r.n}</span></div>
+    <div class="p-row"><span class="p-key">Лагерь</span><span class="p-val">${r.camp}</span></div>
+    <div class="p-row"><span class="p-key">Смена</span><span class="p-val">${r.shift}</span></div>
+  </div>
+  <div>
+    <div class="p-sec-title">Данные родителя/опекуна</div>
+    <div class="p-row"><span class="p-key">ФИО</span><span class="p-val">${r.parent}</span></div>
+    <div class="p-row"><span class="p-key">Телефон</span><span class="p-val p-val-blue">${r.phone}</span></div>
+    <div class="p-row"><span class="p-key">Email</span><span class="p-val p-val-blue">${r.email}</span></div>
+  </div>
+  <div>
+    <div class="p-sec-title">Документы${missDocs>0?` <span style="color:var(--red-text)">(${missDocs} не хватает)</span>`:''}</div>
+    ${r.docs.map(d=>`<div class="doc-item">
+      <span class="doc-name"><i class="ti ti-file-text"></i>${d.n}</span>
+      ${d.ok?'<i class="ti ti-circle-check doc-ok" style="font-size:16px"></i>':'<i class="ti ti-circle-x doc-miss" style="font-size:16px"></i>'}
+    </div>`).join('')}
+  </div>`;
+
+  if(r.prios.length){
+    html+=`<div><div class="p-sec-title">Приоритеты лагерей</div>`;
+    r.prios.forEach(p=>{
+      const isIss=iss&&p.n===1;
+      html+=`<div class="prio-card ${isIss?'ok':p.ok?'ok':'no'}">
+        <div class="prio-card-head">
+          <div>
+            <div class="prio-name">${p.n}. ${p.camp}</div>
+            <div class="prio-shift">${p.shift}</div>
+          </div>
+          ${isIss?`<span class="prio-issued">Выдана ✓</span>`:p.ok?`<span class="prio-places-ok">${p.places} мест</span>`:`<span class="prio-places-no">Нет мест</span>`}
+        </div>
+      </div>`;
+    });
+    html+=`</div>`;
+  }
+
+  document.getElementById('pBody').innerHTML=html;
+
+  const canIssue=!iss&&r.status!=='nodoc';
+  document.getElementById('pFoot').innerHTML=`
+    ${canIssue?`<button class="p-btn p-btn-primary" onclick="issueSingle('${r.id}')"><i class="ti ti-ticket" style="font-size:14px"></i>Выдать путёвку</button>`:''}
+    <button class="p-btn-link" onclick="">История заявки</button>
+    <button class="p-btn-link" onclick="">Позвонить родителю</button>
+  `;
+  render();
+}
+
+function closePanel(){activeId=null;document.getElementById('panel').style.display='none';render();}
+
+function issueSingle(id){
+  if(free<=0){toast('Свободных путёвок нет');return;}
+  issued.add(id);free--;
+  toast('Путёвка выдана');
+  openPanel(id);
+}
+
+function openModal(){
+  const n=checked.size;
+  const will=Math.min(n,free);
+  document.getElementById('mKids').textContent=n;
+  document.getElementById('mFree').textContent=free;
+  document.getElementById('mWill').textContent=will;
+  const note=document.getElementById('mNote');
+  if(free===0){
+    note.innerHTML=`<div class="m-err"><i class="ti ti-alert-circle" style="font-size:16px;flex-shrink:0"></i>Свободных путёвок нет. Выдача невозможна.</div>`;
+    document.getElementById('mConfirm').disabled=true;
+  } else if(n>free){
+    note.innerHTML=`<div class="m-warn"><i class="ti ti-alert-triangle" style="font-size:16px;flex-shrink:0"></i>Путёвок меньше, чем выбрано детей. Будет выдано первым ${will} по очереди.</div>`;
+    document.getElementById('mConfirm').disabled=false;
+  } else {
+    note.innerHTML=`<div class="m-ok"><i class="ti ti-circle-check" style="font-size:16px;flex-shrink:0"></i>Путёвок достаточно для всех выбранных детей.</div>`;
+    document.getElementById('mConfirm').disabled=false;
+  }
+  document.getElementById('overlay').style.display='flex';
+}
+function closeModal(){document.getElementById('overlay').style.display='none';}
+function confirmIssue(){
+  const will=Math.min(checked.size,free);
+  let cnt=0;
+  for(const id of checked){if(cnt>=will)break;issued.add(id);free--;cnt++;}
+  checked.clear();
+  document.getElementById('chkAll').checked=false;
+  closeModal();
+  toast(`Выдано путёвок: ${cnt}`);
+  if(activeId) openPanel(activeId); else render();
+}
+
+function setFilter(k,v){filters[k]=v;render();}
+function doSearch(v){sq=v;render();}
+function resetFilters(){filters={cat:'',camp:'',shift:'',status:''};sq='';document.querySelectorAll('.fsel').forEach(s=>s.selectedIndex=0);render();}
+function toggleMetrics(){
+  mVis=!mVis;
+  document.getElementById('mBlock').style.display=mVis?'':'none';
+  document.getElementById('mLabel').textContent=mVis?'Свернуть метрики':'Показать метрики';
+  document.getElementById('mIcon').className=mVis?'ti ti-chevron-up':'ti ti-chevron-down';
+}
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.style.display='block';
+  clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2500);
+}
+render();
+</script>
